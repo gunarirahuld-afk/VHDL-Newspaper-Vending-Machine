@@ -58,3 +58,36 @@ Dime → Nickel
 
 Nickel → Dime
   5c  →   15c → Newspaper
+
+Dime → Dime
+ 10c  →   20c → Newspaper (no change returned)
+```
+
+## Files
+
+| File | Description |
+|---|---|
+| `newspaper_vending.vhd` | FSM RTL |
+| `tb_newspaper_vending.vhd` | Testbench (three nickels, dime + nickel, nickel + dime, two dimes) |
+| `yosys_synthesis_report.txt` | Yosys synthesis log |
+| `newspaper_vending_schematic.png` | Synthesized schematic |
+| `*_Project_Report.pdf` | Project reports |
+
+## Run it
+
+```bash
+ghdl -a newspaper_vending.vhd tb_newspaper_vending.vhd
+ghdl -e tb_newspaper_vending
+ghdl -r tb_newspaper_vending --vcd=newspaper_vending.vcd
+gtkwave newspaper_vending.vcd
+```
+
+The testbench ends with `Simulation completed` reported as a failure assertion; that is how it stops the run, not an error.
+
+## Tools
+
+VHDL, GHDL, GTKWave, Yosys, Graphviz
+
+## Author
+
+**Rahul Dayanand Gunari**, B.E. Electronics & Communication, Sri Venkateshwara College of Engineering, Bengaluru
