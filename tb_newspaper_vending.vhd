@@ -11,6 +11,8 @@ architecture RTL of tb_newspaper_vending is
     signal nickel    : STD_LOGIC := '0';
     signal dime      : STD_LOGIC := '0';
     signal newspaper : STD_LOGIC;
+    signal vends     : integer := 0;
+    signal done      : boolean := false;
 
 begin
 
@@ -25,7 +27,7 @@ begin
 
     process
 begin
-    for i in 0 to 30 loop
+    while not done loop
         clk <= '0';
         wait for 5 ns;
         clk <= '1';
@@ -78,13 +80,38 @@ end process;
         dime <= '0';
         wait for 20 ns;
 
+        -- Two dimes: 10c + 10c (testbench previously sent only one dime here)
         dime <= '1';
         wait for 10 ns;
         dime <= '0';
         wait for 10 ns;
 
-        assert false report "Simulation completed" severity failure;
+        dime <= '1';
+        wait for 10 ns;
+        dime <= '0';
+        wait for 20 ns;
 
+        -- Four transactions (5+5+5, 10+5, 5+10, 10+10) must give four newspapers
+        assert vends = 4
+            report "FAIL: expected 4 newspapers, got " & integer'image(vends)
+            severity error;
+        if vends = 4 then
+            report "PASS: 4 transactions, 4 newspapers dispensed";
+        end if;
+        report "Simulation completed";
+        done <= true;
+        wait;
+
+    end process;
+
+    -- Count dispense pulses
+    process(clk)
+    begin
+        if rising_edge(clk) then
+            if newspaper = '1' then
+                vends <= vends + 1;
+            end if;
+        end if;
     end process;
 
 end RTL;
