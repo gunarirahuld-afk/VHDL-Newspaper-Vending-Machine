@@ -82,7 +82,7 @@ ghdl -r tb_newspaper_vending --vcd=newspaper_vending.vcd
 gtkwave newspaper_vending.vcd
 ```
 
-The testbench ends with `Simulation completed` reported as a failure assertion; that is how it stops the run, not an error.
+The testbench checks that four expected transactions each dispense exactly one newspaper; the clock stops after the check.
 
 ## Tools
 
